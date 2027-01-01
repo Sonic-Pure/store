@@ -100,13 +100,13 @@
         <button class="slide-arrow arrow-left" onclick="moveSlide('slider1', 'dots1', -1)" aria-label="Previous image">&#8249;</button>
         <div class="slider" id="slider1" onscroll="updateDots('slider1', 'dots1')">
           <div class="slide">
-            <img src="product1.png" alt="SonicPure Pro Studio & Box" onerror="this.src='https://placehold.co'" />
+            <img src="product1.png" alt="SonicPure Pro Studio & Box" />
           </div>
           <div class="slide">
-            <img src="product2.png" alt="SonicPure Pro Cleaning Demo" onerror="this.src='https://placehold.co'" />
+            <img src="product2.png" alt="SonicPure Pro Cleaning Demo" />
           </div>
           <div class="slide">
-            <img src="product3.png" alt="SonicPure Pro 4-Piece Kit" onerror="this.src='https://placehold.co'" />
+            <img src="product3.png" alt="SonicPure Pro 4-Piece Kit" />
           </div>
         </div>
         <button class="slide-arrow arrow-right" onclick="moveSlide('slider1', 'dots1', 1)" aria-label="Next image">&#8250;</button>
@@ -152,13 +152,13 @@
           <button class="slide-arrow arrow-left" onclick="moveSlide('slider2', 'dots2', -1)" aria-label="Previous image">&#8249;</button>
           <div class="slider" id="slider2" onscroll="updateDots('slider2', 'dots2')">
             <div class="slide">
-              <img src="addon1.png" alt="SonicPure Neo High-Power Cleaner" onerror="this.src='https://placehold.co'" />
+              <img src="addon1.png" alt="SonicPure Neo High-Power Cleaner" />
             </div>
             <div class="slide">
-              <img src="addon2.png" alt="SonicPure Neo Jewelry & Lens Deep Clean" onerror="this.src='https://placehold.co'" />
+              <img src="addon2.png" alt="SonicPure Neo Jewelry & Lens Deep Clean" />
             </div>
             <div class="slide">
-              <img src="addon3.png" alt="SonicPure Neo Tank & Accessories" onerror="this.src='https://placehold.co'" />
+              <img src="addon3.png" alt="SonicPure Neo Tank & Accessories" />
             </div>
           </div>
           <button class="slide-arrow arrow-right" onclick="moveSlide('slider2', 'dots2', 1)" aria-label="Next image">&#8250;</button>
@@ -306,7 +306,7 @@
 
   <script>
     // PASTE YOUR FREE WEB3FORMS ACCESS KEY BELOW
-    const WEB3FORMS_KEY = "933a6eba-7673-4cc0-b00a-253ad048bf50";
+    const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY_HERE";
 
     // Dual Gallery Slider Controls
     function goToSlide(sliderId, index) {
@@ -367,24 +367,24 @@
       const pin = document.getElementById("custPin").value.trim();
       const pkg = document.getElementById("qtySelect").value;
 
-      const payload = {
-        access_key: WEB3FORMS_KEY,
-        subject: "New COD Order " + orderId + " — " + name + " (" + pin + ")",
-        from_name: "SonicPure Storefront",
-        Order_ID: orderId,
-        Selected_Order: pkg,
-        Payment_Mode: "Cash on Delivery (COD)",
-        Customer_Name: name,
-        Mobile_Number: phone,
-        Delivery_Address: addr,
-        Pincode: pin
-      };
+      const formData = new FormData();
+      formData.append("access_key", WEB3FORMS_KEY);
+      formData.append("subject", "New COD Order " + orderId + " - " + name + " (" + pin + ")");
+      formData.append("from_name", "SonicPure Storefront");
+      formData.append("Order_ID", orderId);
+      formData.append("Selected_Order", pkg);
+      formData.append("Payment_Mode", "Cash on Delivery (COD)");
+      formData.append("Customer_Name", name);
+      formData.append("Mobile_Number", phone);
+      formData.append("Delivery_Address", addr);
+      formData.append("Pincode", pin);
+
+      const endpoint = "https://" + "web3forms.com" + "/submit";
 
       try {
-        const res = await fetch("https://web3forms.com", {
+        const res = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload)
+          body: formData
         });
         const data = await res.json();
 
@@ -395,10 +395,10 @@
           document.getElementById("successBox").style.display = "block";
           document.getElementById("codForm").reset();
         } else {
-          alert("Could not submit order. Please check your Web3Forms Access Key.");
+          alert("Error: " + (data.message || "Invalid Access Key"));
         }
       } catch (err) {
-        alert("Network error. Please try again.");
+        alert("Submission blocked: " + err.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "Confirm Cash on Delivery Order";
