@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SonicPure® — Showroom-Grade Ultrasonic Cleaner Studio</title>
+  <title>SonicPure® — Pro &amp; Neo Ultrasonic Cleaners</title>
   <style>
     :root {
       --navy: #0f172a;
@@ -23,11 +23,25 @@
     .logo span { color: var(--teal); }
     .nav-btn { background: var(--teal); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .container { max-width: 1040px; margin: 0 auto; padding: 28px 6%; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 20px 0 40px; }
-    .product-img-box { background: var(--muted); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
-    .product-img-box img { width: 100%; max-width: 380px; border-radius: 12px; object-fit: cover; }
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 20px 0 40px; }
+
+    /* Swipeable 3-Image Gallery */
+    .gallery-wrap { background: var(--muted); border: 1px solid var(--border); border-radius: 16px; padding: 16px; position: relative; }
+    .slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 12px; -ms-overflow-style: none; scrollbar-width: none; }
+    .slider::-webkit-scrollbar { display: none; }
+    .slide { min-width: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; }
+    .slide img { width: 100%; max-height: 390px; border-radius: 12px; object-fit: cover; user-select: none; }
+    .slide-arrow { position: absolute; top: 45%; transform: translateY(-50%); background: rgba(255,255,255,0.9); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: bold; color: var(--navy); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .arrow-left { left: 22px; }
+    .arrow-right { right: 22px; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; border: none; cursor: pointer; transition: 0.2s; }
+    .dot.active { background: var(--teal); width: 22px; border-radius: 99px; }
+    .swipe-hint { text-align: center; font-size: 11px; color: var(--sub); margin-top: 6px; }
+
     .badge { display: inline-block; background: #ccfbf1; color: var(--teal-dark); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; }
-    h1 { font-size: 32px; color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
+    .badge-neo { background: #e0e7ff; color: #3730a3; }
+    h1, h2.prod-title { font-size: 30px; color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
     .rating { font-size: 14px; color: #f59e0b; font-weight: 600; margin-bottom: 14px; }
     .rating span { color: var(--sub); font-weight: 400; }
     .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
@@ -39,10 +53,11 @@
     .features li { padding: 6px 0; font-size: 14px; display: flex; align-items: center; gap: 8px; }
     .cta-btn { width: 100%; background: var(--teal); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 20px rgba(13,148,136,0.25); }
     .cta-btn:hover { background: var(--teal-dark); }
+    .cta-btn.navy-btn { background: var(--navy); box-shadow: 0 8px 20px rgba(15,23,42,0.2); }
     .cta-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; text-align: center; font-size: 12px; color: var(--sub); background: var(--muted); padding: 12px; border-radius: 10px; }
     .section { padding: 40px 0; border-top: 1px solid var(--border); }
-    .section h2 { font-size: 24px; color: var(--navy); margin-bottom: 18px; text-align: center; }
+    .section h2.sec-head { font-size: 24px; color: var(--navy); margin-bottom: 18px; text-align: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card { background: var(--muted); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
     .card h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
@@ -64,8 +79,8 @@
     .success-icon { font-size: 46px; margin-bottom: 8px; }
     .order-id-pill { display: inline-block; background: var(--muted); border: 1px solid var(--border); padding: 6px 14px; border-radius: 99px; font-weight: 700; color: var(--navy); font-size: 14px; margin: 10px 0; }
     @media (max-width: 768px) {
-      .hero, .grid-3, .footer-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 26px; }
+      .product-grid, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+      h1, h2.prod-title { font-size: 25px; }
     }
   </style>
 </head>
@@ -75,23 +90,43 @@
 
   <header>
     <div class="logo">Sonic<span>Pure</span>®</div>
-    <button class="nav-btn" onclick="openModal()">Order COD</button>
+    <button class="nav-btn" onclick="openModal('SonicPure Pro — Ultrasonic Care Studio', '₹429', 0)">Order COD</button>
   </header>
 
   <div class="container">
-    <div class="hero">
-      <div class="product-img-box">
-        <img src="product.jpg" alt="SonicPure Pro Ultrasonic Cleaner Studio" onerror="this.src='https://placehold.co'" />
+    <!-- PRODUCT 1: SONICPURE PRO -->
+    <div class="product-grid">
+      <div class="gallery-wrap">
+        <button class="slide-arrow arrow-left" onclick="moveSlide('slider1', 'dots1', -1)" aria-label="Previous image">&#8249;</button>
+        <div class="slider" id="slider1" onscroll="updateDots('slider1', 'dots1')">
+          <div class="slide">
+            <img src="product1.png" alt="SonicPure Pro Studio & Box" onerror="this.src='https://placehold.co'" />
+          </div>
+          <div class="slide">
+            <img src="product2.png" alt="SonicPure Pro Cleaning Demo" onerror="this.src='https://placehold.co'" />
+          </div>
+          <div class="slide">
+            <img src="product3.png" alt="SonicPure Pro 4-Piece Kit" onerror="this.src='https://placehold.co'" />
+          </div>
+        </div>
+        <button class="slide-arrow arrow-right" onclick="moveSlide('slider1', 'dots1', 1)" aria-label="Next image">&#8250;</button>
+
+        <div class="dots" id="dots1">
+          <button class="dot active" onclick="goToSlide('slider1', 0)"></button>
+          <button class="dot" onclick="goToSlide('slider1', 1)"></button>
+          <button class="dot" onclick="goToSlide('slider1', 2)"></button>
+        </div>
+        <div class="swipe-hint">Swipe or tap arrows to view all 3 photos</div>
       </div>
 
       <div>
-        <span class="badge">✨ 45,000Hz Showroom Tech</span>
+        <span class="badge">✨ Everyday Essential</span>
         <h1>SonicPure Pro — Ultrasonic Care Studio</h1>
         <div class="rating">★★★★★ 4.9/5 <span>(340+ Verified Indian Homes)</span></div>
         <div class="price-row">
-          <span class="price">₹699</span>
-          <span class="mrp">₹1,499</span>
-          <span class="save-tag">SAVE 53%</span>
+          <span class="price">₹429</span>
+          <span class="mrp">₹699</span>
+          <span class="save-tag">SAVE 39%</span>
         </div>
         <p class="desc">
           Deep-clean eyeglasses, gold &amp; silver jewelry, waterproof watches, and razors in 3 minutes using high-frequency sonic waves and plain tap water—zero scrubbing required.
@@ -101,7 +136,7 @@
           <li>✅ <strong>100% Scratch-Free:</strong> Safe on coated lenses, gold, silver, and metal straps.</li>
           <li>✅ <strong>Complete 4-Piece Kit:</strong> Includes 1× Cleaner + 2× Optical Cloths + Warranty Card.</li>
         </ul>
-        <button class="cta-btn" onclick="openModal()">Order Cash on Delivery — ₹699</button>
+        <button class="cta-btn" onclick="openModal('SonicPure Pro — Ultrasonic Care Studio', '₹429', 0)">Order Pro COD — ₹429</button>
         <div class="trust-strip">
           <div>🚚 4–6 Day Delivery</div>
           <div>💵 Pay Cash at Door</div>
@@ -110,12 +145,66 @@
       </div>
     </div>
 
+    <!-- PRODUCT 2: SONICPURE NEO -->
     <div class="section">
-      <h2>What’s Inside Your SonicPure Studio Box</h2>
+      <div class="product-grid" style="padding: 10px 0;">
+        <div class="gallery-wrap">
+          <button class="slide-arrow arrow-left" onclick="moveSlide('slider2', 'dots2', -1)" aria-label="Previous image">&#8249;</button>
+          <div class="slider" id="slider2" onscroll="updateDots('slider2', 'dots2')">
+            <div class="slide">
+              <img src="addon1.png" alt="SonicPure Neo High-Power Cleaner" onerror="this.src='https://placehold.co'" />
+            </div>
+            <div class="slide">
+              <img src="addon2.png" alt="SonicPure Neo Jewelry & Lens Deep Clean" onerror="this.src='https://placehold.co'" />
+            </div>
+            <div class="slide">
+              <img src="addon3.png" alt="SonicPure Neo Tank & Accessories" onerror="this.src='https://placehold.co'" />
+            </div>
+          </div>
+          <button class="slide-arrow arrow-right" onclick="moveSlide('slider2', 'dots2', 1)" aria-label="Next image">&#8250;</button>
+
+          <div class="dots" id="dots2">
+            <button class="dot active" onclick="goToSlide('slider2', 0)"></button>
+            <button class="dot" onclick="goToSlide('slider2', 1)"></button>
+            <button class="dot" onclick="goToSlide('slider2', 2)"></button>
+          </div>
+          <div class="swipe-hint">Swipe or tap arrows to view all 3 photos</div>
+        </div>
+
+        <div>
+          <span class="badge badge-neo">⚡ Showroom High-Power Edition</span>
+          <h2 class="prod-title">SonicPure Neo — High-Power Jewelry &amp; Lens Cleaner</h2>
+          <div class="rating">★★★★★ 4.9/5 <span>(Heavy-Duty Deep Clean)</span></div>
+          <div class="price-row">
+            <span class="price">₹579</span>
+            <span class="mrp">₹999</span>
+            <span class="save-tag">SAVE 42%</span>
+          </div>
+          <p class="desc">
+            Engineered with upgraded high-intensity ultrasonic transducers and a deeper stainless-steel chamber for heavy gold necklaces, diamond rings, watch bracelets, and anti-glare spectacles.
+          </p>
+          <ul class="features">
+            <li>✅ <strong>High-Power Sonic Motor:</strong> Removes stubborn tarnish, oil, and years of trapped dust.</li>
+            <li>✅ <strong>Larger Tank Capacity:</strong> Fits oversized sunglasses, bangles, and full metal watch straps easily.</li>
+            <li>✅ <strong>Includes 2× Optical Cloths:</strong> Complete care kit with 7-day replacement guarantee.</li>
+          </ul>
+          <button class="cta-btn navy-btn" onclick="openModal('SonicPure Neo — High-Power Jewelry & Lens Cleaner', '₹579', 1)">Order Neo COD — ₹579</button>
+          <div class="trust-strip">
+            <div>⚡ Extra Sonic Power</div>
+            <div>💵 Pay Cash at Door</div>
+            <div>🔄 7-Day Replacement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT'S INSIDE -->
+    <div class="section">
+      <h2 class="sec-head">What’s Inside Every SonicPure Studio Box</h2>
       <div class="grid-3">
         <div class="card">
-          <h3>1× SonicPure Cleaner</h3>
-          <p>Compact, whisper-quiet ultrasonic tank with one-touch 3-minute automatic cleaning cycle.</p>
+          <h3>1× Ultrasonic Cleaner</h3>
+          <p>Compact, whisper-quiet ultrasonic tank with one-touch automatic cleaning cycle.</p>
         </div>
         <div class="card">
           <h3>2× Microfiber Optical Cloths</h3>
@@ -128,19 +217,20 @@
       </div>
     </div>
 
+    <!-- FAQ -->
     <div class="section">
-      <h2>Frequently Asked Questions</h2>
+      <h2 class="sec-head">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>Which model should I choose — SonicPure Pro or SonicPure Neo?</strong>
+        <p><strong>SonicPure Pro (₹429)</strong> is great for daily eyeglasses, rings, and earrings. Choose <strong>SonicPure Neo (₹579)</strong> if you want stronger ultrasonic power and a larger tank for heavy gold chains, bangles, and oversized frames.</p>
+      </div>
       <div class="faq-item">
         <strong>Do I need special cleaning chemicals?</strong>
         <p>No. Plain tap water works great for daily cleaning. For oily eyeglasses or tarnished silver, just add 1 drop of regular liquid dish soap.</p>
       </div>
       <div class="faq-item">
-        <strong>What items are safe to clean?</strong>
-        <p>Eyeglasses, sunglasses, solid gold/silver jewelry, metal watch bands, waterproof watches, and razors. Do not immerse non-waterproof watch dials, pearls, or loose glued stones.</p>
-      </div>
-      <div class="faq-item">
         <strong>How does Cash on Delivery work?</strong>
-        <p>Place your order below with zero advance payment. Our team will verify your order and dispatch within 24–48 hours—pay ₹699 in cash when the courier arrives.</p>
+        <p>Place your order below with zero advance payment. Our team will verify your order and dispatch within 24–48 hours—pay in cash when the courier arrives.</p>
       </div>
     </div>
   </div>
@@ -163,18 +253,18 @@
     <div class="modal">
       <button class="close-btn" onclick="closeModal()">&times;</button>
 
-      <!-- Order Form -->
       <form id="codForm" onsubmit="submitOrder(event)">
         <h3 style="color:var(--navy); margin-bottom:4px;">Cash on Delivery Checkout</h3>
-        <p style="font-size:13px; color:var(--sub); margin-bottom:12px;">SonicPure Pro — Ultrasonic Care Studio (4-Piece Kit)</p>
+        <p style="font-size:13px; color:var(--sub); margin-bottom:12px;" id="modalProductTitle">SonicPure Pro — Ultrasonic Care Studio</p>
 
-        <div class="cod-badge">💵 Cash on Delivery — ₹699 Total (Free Shipping)</div>
+        <div class="cod-badge" id="modalPriceBadge">💵 Cash on Delivery — ₹429 Total (Free Shipping)</div>
 
         <div class="form-group">
-          <label>Quantity</label>
-          <select id="qtySelect">
-            <option value="1 Kit — ₹699 (COD)">1 Kit — ₹699</option>
-            <option value="2 Kits (Family Combo) — ₹1,299 (Save ₹99)">2 Kits (Family Combo) — ₹1,299 (Save ₹99)</option>
+          <label>Select Model / Offer</label>
+          <select id="qtySelect" onchange="syncBadge()">
+            <option value="SonicPure Pro — Care Studio (₹429)">SonicPure Pro — Care Studio (₹429)</option>
+            <option value="SonicPure Neo — High-Power Cleaner (₹579)">SonicPure Neo — High-Power Cleaner (₹579)</option>
+            <option value="SonicPure Pro + Neo Combo Pack (₹949)">SonicPure Pro + Neo Combo Pack (₹949 — Save ₹59)</option>
           </select>
         </div>
         <div class="form-group">
@@ -194,16 +284,15 @@
           <input type="text" id="custPin" pattern="[0-9]{6}" maxlength="6" placeholder="e.g. 415110" required />
         </div>
 
-        <button type="submit" class="cta-btn" id="submitBtn">Confirm COD Order — ₹699</button>
+        <button type="submit" class="cta-btn" id="submitBtn">Confirm Cash on Delivery Order</button>
       </form>
 
-      <!-- Instant Confirmation Screen -->
       <div class="success-box" id="successBox">
         <div class="success-icon">✅</div>
         <h3 style="color:var(--navy);">Order Confirmed!</h3>
         <div class="order-id-pill" id="orderIdDisplay">Order #SP-1001</div>
         <p style="font-size:14px; color:var(--sub); margin:8px 0 16px;">
-          Thank you, <strong id="confirmName"></strong>! Your <strong>SonicPure Pro Care Studio</strong> order has been received and queued for quality check.
+          Thank you, <strong id="confirmName"></strong>! Your order has been received and queued for quality check.
         </p>
         <div style="background:var(--muted); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:13px; text-align:left; margin-bottom:16px;">
           <div><strong>Payment:</strong> Cash on Delivery (Pay at doorstep)</div>
@@ -217,12 +306,48 @@
 
   <script>
     // PASTE YOUR FREE WEB3FORMS ACCESS KEY BELOW
-    const WEB3FORMS_KEY = "933a6eba-7673-4cc0-b00a-253ad048bf50";
+    const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY_HERE";
 
-    function openModal() {
+    // Dual Gallery Slider Controls
+    function goToSlide(sliderId, index) {
+      const slider = document.getElementById(sliderId);
+      slider.scrollTo({ left: slider.clientWidth * index, behavior: "smooth" });
+    }
+
+    function moveSlide(sliderId, dotsId, step) {
+      const slider = document.getElementById(sliderId);
+      const current = Math.round(slider.scrollLeft / slider.clientWidth);
+      const next = (current + step + 3) % 3;
+      goToSlide(sliderId, next);
+    }
+
+    function updateDots(sliderId, dotsId) {
+      const slider = document.getElementById(sliderId);
+      const dots = document.getElementById(dotsId).querySelectorAll(".dot");
+      const index = Math.round(slider.scrollLeft / slider.clientWidth);
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+    }
+
+    // Checkout Modal Controls
+    function openModal(productName, price, selectIndex) {
+      document.getElementById("modalProductTitle").textContent = productName;
+      document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — " + price + " Total (Free Shipping)";
+      document.getElementById("qtySelect").selectedIndex = selectIndex;
       document.getElementById("codForm").style.display = "block";
       document.getElementById("successBox").style.display = "none";
       document.getElementById("orderModal").style.display = "flex";
+    }
+
+    function syncBadge() {
+      const val = document.getElementById("qtySelect").value;
+      document.getElementById("modalProductTitle").textContent = val;
+      if (val.includes("₹579")) {
+        document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹579 Total (Free Shipping)";
+      } else if (val.includes("₹949")) {
+        document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹949 Total (Free Shipping)";
+      } else {
+        document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹429 Total (Free Shipping)";
+      }
     }
 
     function closeModal() {
@@ -240,15 +365,14 @@
       const phone = document.getElementById("custPhone").value.trim();
       const addr = document.getElementById("custAddr").value.trim();
       const pin = document.getElementById("custPin").value.trim();
-      const qty = document.getElementById("qtySelect").value;
+      const pkg = document.getElementById("qtySelect").value;
 
       const payload = {
         access_key: WEB3FORMS_KEY,
         subject: "New COD Order " + orderId + " — " + name + " (" + pin + ")",
         from_name: "SonicPure Storefront",
         Order_ID: orderId,
-        Product: "SonicPure Pro — Ultrasonic Care Studio",
-        Package: qty,
+        Selected_Order: pkg,
         Payment_Mode: "Cash on Delivery (COD)",
         Customer_Name: name,
         Mobile_Number: phone,
@@ -277,7 +401,7 @@
         alert("Network error. Please try again.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Confirm COD Order — ₹699";
+        btn.textContent = "Confirm Cash on Delivery Order";
       }
     }
   </script>
