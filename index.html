@@ -86,7 +86,7 @@
 </head>
 <body>
 
-  <div class="top-bar"> FREE SHIPPING ACROSS INDIA | 100% CASH ON DELIVERY </div>
+  <div class="top-bar">🇮🇳 FREE SHIPPING ACROSS INDIA | 100% CASH ON DELIVERY AVAILABLE</div>
 
   <header>
     <div class="logo">Sonic<span>Pure</span>®</div>
@@ -172,9 +172,9 @@
         </div>
 
         <div>
-          <span class="badge badge-neo">⚡ High-Power Edition</span>
+          <span class="badge badge-neo">⚡ Showroom High-Power Edition</span>
           <h2 class="prod-title">SonicPure Neo — High-Power Jewelry &amp; Lens Cleaner</h2>
-          <div class="rating">★★★★☆ 4.3/5 <span>(210+ verified coustmers)</span></div>
+          <div class="rating">★★★★☆ 4.3/5 <span>(Heavy-Duty Deep Clean)</span></div>
           <div class="price-row">
             <span class="price">₹579</span>
             <span class="mrp">₹999</span>
@@ -260,11 +260,10 @@
         <div class="cod-badge" id="modalPriceBadge">💵 Cash on Delivery — ₹429 Total (Free Shipping)</div>
 
         <div class="form-group">
-          <label>Select Model / Offer</label>
+          <label>Select Model</label>
           <select id="qtySelect" onchange="syncBadge()">
             <option value="SonicPure Pro — Ultrasonic Lens Cleaner (₹429)">SonicPure Pro — Lens Cleaner (₹429)</option>
             <option value="SonicPure Neo — High-Power Jewelry & Lens Cleaner (₹579)">SonicPure Neo — High-Power Cleaner (₹579)</option>
-            <option value="SonicPure Pro + Neo Combo Pack (₹949)">SonicPure Pro + Neo Combo Pack (₹949 — Save ₹59)</option>
           </select>
         </div>
         <div class="form-group">
@@ -343,8 +342,6 @@
       document.getElementById("modalProductTitle").textContent = val;
       if (val.includes("₹579")) {
         document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹579 Total (Free Shipping)";
-      } else if (val.includes("₹949")) {
-        document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹949 Total (Free Shipping)";
       } else {
         document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹429 Total (Free Shipping)";
       }
