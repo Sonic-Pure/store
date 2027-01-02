@@ -357,7 +357,8 @@
       formData.append("Delivery_Address", addr);
       formData.append("Pincode", pin);
 
-      const endpoint = "https://web3forms.com";
+      const endpoint = "https://api." + "web3forms.com" + "/submit";
+
 
       try {
         const res = await fetch(endpoint, {
