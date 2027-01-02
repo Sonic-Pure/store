@@ -21,7 +21,6 @@
     header { display: flex; justify-content: space-between; align-items: center; padding: 16px 6%; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); z-index: 10; }
     .logo { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; }
     .logo span { color: var(--teal); }
-    .nav-btn { background: var(--teal); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .container { max-width: 1040px; margin: 0 auto; padding: 28px 6%; }
     .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 20px 0 40px; }
 
@@ -74,7 +73,7 @@
     .cod-badge { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
-    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
     .success-box { display: none; text-align: center; padding: 16px 4px; }
     .success-icon { font-size: 46px; margin-bottom: 8px; }
     .order-id-pill { display: inline-block; background: var(--muted); border: 1px solid var(--border); padding: 6px 14px; border-radius: 99px; font-weight: 700; color: var(--navy); font-size: 14px; margin: 10px 0; }
@@ -86,29 +85,29 @@
 </head>
 <body>
 
-  <div class="top-bar"> FREE SHIPPING ACROSS INDIA | 100% CASH ON DELIVERY AVAILABLE</div>
+  <div class="top-bar">FREE SHIPPING ACROSS INDIA | 100% CASH ON DELIVERY AVAILABLE</div>
 
   <header>
     <div class="logo">Sonic<span>Pure</span>®</div>
   </header>
 
   <div class="container">
-    <!-- PRODUCT 1: SONICPURE PRO (LENS CLEANER ONLY) -->
+    <!-- PRODUCT 1: SONICPURE PRO -->
     <div class="product-grid">
       <div class="gallery-wrap">
-        <button class="slide-arrow arrow-left" onclick="moveSlide('slider1', 'dots1', -1)" aria-label="Previous image">&#8249;</button>
+        <button class="slide-arrow arrow-left" onclick="moveSlide('slider1', 'dots1', -1)" aria-label="Previous image">‹</button>
         <div class="slider" id="slider1" onscroll="updateDots('slider1', 'dots1')">
           <div class="slide">
             <img src="product1.png?v=2" alt="SonicPure Pro Jewel & Lens Cleaner" fetchpriority="high" decoding="sync" />
           </div>
           <div class="slide">
-         <img src="product2.png?v=2" alt="SonicPure Pro Cleaning Demo" loading="lazy" decoding="async" />
+            <img src="product2.png?v=2" alt="SonicPure Pro Cleaning Demo" loading="lazy" decoding="async" />
           </div>
           <div class="slide">
-           <img src="product3.png?v=2" alt="SonicPure Pro Complete Kit" loading="lazy" decoding="async" />
+            <img src="product3.png?v=2" alt="SonicPure Pro Complete Kit" loading="lazy" decoding="async" />
           </div>
         </div>
-        <button class="slide-arrow arrow-right" onclick="moveSlide('slider1', 'dots1', 1)" aria-label="Next image">&#8250;</button>
+        <button class="slide-arrow arrow-right" onclick="moveSlide('slider1', 'dots1', 1)" aria-label="Next image">›</button>
 
         <div class="dots" id="dots1">
           <button class="dot active" onclick="goToSlide('slider1', 0)"></button>
@@ -119,8 +118,8 @@
       </div>
 
       <div>
-        <span class="badge">✨ Recomended For Household use</span>
-        <h1>SonicPure Pro — Ultrasonic Jewel &amp; Lense Cleaner</h1>
+        <span class="badge">✨ Recommended For Household Use</span>
+        <h1>SonicPure Pro — Ultrasonic Jewel &amp; Lens Cleaner</h1>
         <div class="rating">★★★★☆ 4.1/5 <span>(340+ Verified Indian Homes)</span></div>
         <div class="price-row">
           <span class="price">₹429</span>
@@ -128,14 +127,14 @@
           <span class="save-tag">SAVE 39%</span>
         </div>
         <p class="desc">
-          Deep-cleans Gold,Silver & Brass Ornaments.Also Cleans Lens, and Sunglasses in 3 minutes using high-frequency sonic waves and detergent water—removing Stain ,oily smudges and grime with zero scrubbing.
+          Deep-cleans gold, silver, and brass ornaments. Also cleans lenses and sunglasses in 3 minutes using high-frequency sonic waves and detergent water—removing stains, oily smudges, and grime with zero scrubbing.
         </p>
         <ul class="features">
-          <li>✅ <strong>Strong Sonic Waves:</strong> Removes stubbon stains &amp; smudges from ornaments and lens</li>
-          <li>✅ <strong>100% Scratch-Free:</strong> Gentle on lens coatings and ornaments.</li>
-          <li>✅ <strong>Working:</strong> Runs On Battery.</li>
+          <li>✅ <strong>Strong Sonic Waves:</strong> Removes stubborn stains &amp; smudges from ornaments and lenses.</li>
+          <li>✅ <strong>100% Scratch-Free:</strong> Gentle on lens coatings and delicate ornaments.</li>
+          <li>✅ <strong>Cordless Power:</strong> Runs on battery for safe, easy use anywhere.</li>
         </ul>
-        <button class="cta-btn" onclick="openModal('SonicPure Pro — Ultrasonic Lens Cleaner', '₹429', 0)">Order Pro — ₹429</button>
+        <button class="cta-btn" onclick="openModal('SonicPure Pro — Ultrasonic Jewel & Lens Cleaner', '₹429')">Order Pro COD — ₹429</button>
         <div class="trust-strip">
           <div>🚚 4–6 Business Days Delivery</div>
           <div>💵 Pay Cash at Door</div>
@@ -144,23 +143,23 @@
       </div>
     </div>
 
-    <!-- PRODUCT 2: SONICPURE NEO (HIGH-POWER JEWELRY & LENS CLEANER) -->
+    <!-- PRODUCT 2: SONICPURE NEO -->
     <div class="section">
       <div class="product-grid" style="padding: 10px 0;">
         <div class="gallery-wrap">
-          <button class="slide-arrow arrow-left" onclick="moveSlide('slider2', 'dots2', -1)" aria-label="Previous image">&#8249;</button>
+          <button class="slide-arrow arrow-left" onclick="moveSlide('slider2', 'dots2', -1)" aria-label="Previous image">‹</button>
           <div class="slider" id="slider2" onscroll="updateDots('slider2', 'dots2')">
             <div class="slide">
-              <img src="addon1.png" alt="SonicPure Neo High-Power Cleaner" />
+              <img src="addon1.png?v=2" alt="SonicPure Neo High-Power Cleaner" loading="lazy" decoding="async" />
             </div>
             <div class="slide">
-              <img src="addon2.png" alt="SonicPure Neo Jewelry & Lens Deep Clean" />
+              <img src="addon2.png?v=2" alt="SonicPure Neo Jewelry & Lens Deep Clean" loading="lazy" decoding="async" />
             </div>
             <div class="slide">
-              <img src="addon3.png" alt="SonicPure Neo Tank & Accessories" />
+              <img src="addon3.png?v=2" alt="SonicPure Neo Tank & Accessories" loading="lazy" decoding="async" />
             </div>
           </div>
-          <button class="slide-arrow arrow-right" onclick="moveSlide('slider2', 'dots2', 1)" aria-label="Next image">&#8250;</button>
+          <button class="slide-arrow arrow-right" onclick="moveSlide('slider2', 'dots2', 1)" aria-label="Next image">›</button>
 
           <div class="dots" id="dots2">
             <button class="dot active" onclick="goToSlide('slider2', 0)"></button>
@@ -173,7 +172,7 @@
         <div>
           <span class="badge badge-neo">⚡ Showroom High-Power Edition</span>
           <h2 class="prod-title">SonicPure Neo — High-Power Jewelry &amp; Lens Cleaner</h2>
-          <div class="rating">★★★★☆ 4.3/5 <span>(260+ Verified Coustmers)</span></div>
+          <div class="rating">★★★★☆ 4.3/5 <span>(260+ Verified Customers)</span></div>
           <div class="price-row">
             <span class="price">₹579</span>
             <span class="mrp">₹999</span>
@@ -185,9 +184,9 @@
           <ul class="features">
             <li>✅ <strong>High-Power Sonic Motor:</strong> Removes stubborn tarnish, oil, and years of trapped dust.</li>
             <li>✅ <strong>Larger Tank Capacity:</strong> Fits oversized sunglasses, bangles, and full metal watch straps easily.</li>
-            <li>✅ <strong>Working:</strong> Runs On Battery.</li>
+            <li>✅ <strong>Cordless Power:</strong> Runs on battery for safe, easy use anywhere.</li>
           </ul>
-          <button class="cta-btn navy-btn" onclick="openModal('SonicPure Neo — High-Power Jewelry & Lens Cleaner', '₹579', 1)">Order Neo — ₹579</button>
+          <button class="cta-btn navy-btn" onclick="openModal('SonicPure Neo — High-Power Jewelry & Lens Cleaner', '₹579')">Order Neo COD — ₹579</button>
           <div class="trust-strip">
             <div>🚚 4–6 Day Delivery</div>
             <div>💵 Pay Cash at Door</div>
@@ -221,7 +220,7 @@
       <h2 class="sec-head">Frequently Asked Questions</h2>
       <div class="faq-item">
         <strong>Which model should I choose — SonicPure Pro or SonicPure Neo?</strong>
-        <p><strong>SonicPure Pro (₹429)</strong> is designed specifically for daily eyeglasses, sunglasses, and optical lenses. Choose <strong>SonicPure Neo (₹579)</strong> if you want extra ultrasonic power and a larger tank for gold/silver jewelry, bangles, and oversized frames.</p>
+        <p><strong>SonicPure Pro (₹429)</strong> is designed for daily eyeglasses, sunglasses, optical lenses, and everyday ornaments. Choose <strong>SonicPure Neo (₹579)</strong> if you want extra ultrasonic power and a larger tank for heavier gold/silver jewelry, bangles, and oversized frames.</p>
       </div>
       <div class="faq-item">
         <strong>How is the machine powered, and do I need chemicals?</strong>
@@ -254,16 +253,17 @@
 
       <form id="codForm" onsubmit="submitOrder(event)">
         <h3 style="color:var(--navy); margin-bottom:4px;">Cash on Delivery Checkout</h3>
-        <p style="font-size:13px; color:var(--sub); margin-bottom:12px;" id="modalProductTitle">SonicPure Pro — Ultrasonic Lens Cleaner</p>
+        <p style="font-size:13px; color:var(--sub); margin-bottom:12px;" id="modalProductTitle">SonicPure Pro — Ultrasonic Jewel &amp; Lens Cleaner</p>
 
         <div class="cod-badge" id="modalPriceBadge">💵 Cash on Delivery — ₹429 Total (Free Shipping)</div>
 
         <div class="form-group">
-          <label>Select Model</label>
-          <select id="qtySelect" onchange="syncBadge()">
-            <option value="SonicPure Pro — Ultrasonic Lens Cleaner (₹429)">SonicPure Pro — Lens Cleaner (₹429)</option>
-            <option value="SonicPure Neo — High-Power Jewelry & Lens Cleaner (₹579)">SonicPure Neo — High-Power Cleaner (₹579)</option>
-          </select>
+          <label>Full Name *</label>
+          <input type="text" id="custName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label>10-Digit Mobile Number *</label>
+          <input type="tel" id="custPhone" pattern="[0-9]{10}" maxlength="10" placeholder="e.g. 9876543210" required />
         </div>
         <div class="form-group">
           <label>Full Delivery Address *</label>
@@ -295,8 +295,8 @@
   </div>
 
   <script>
-    // PASTE YOUR REAL WEB3FORMS ACCESS KEY BELOW
     const WEB3FORMS_KEY = "933a6eba-7673-4cc0-b00a-253ad048bf50";
+    let selectedProduct = "SonicPure Pro — Ultrasonic Jewel & Lens Cleaner (₹429)";
 
     // Dual Gallery Slider Controls
     function goToSlide(sliderId, index) {
@@ -318,34 +318,32 @@
       dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
     }
 
-  let selectedProduct = "SonicPure Pro — Ultrasonic Jewel & Lens Cleaner (₹429)";
+    // Checkout Modal Controls
+    function openModal(productName, price) {
+      selectedProduct = productName + " (" + price + ")";
+      document.getElementById("modalProductTitle").textContent = productName;
+      document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — " + price + " Total (Free Shipping)";
+      document.getElementById("codForm").style.display = "block";
+      document.getElementById("successBox").style.display = "none";
+      document.getElementById("orderModal").style.display = "flex";
+    }
 
-  // Checkout Modal Controls
-  function openModal(productName, price) {
-    selectedProduct = productName + " (" + price + ")";
-    document.getElementById("modalProductTitle").textContent = productName;
-    document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — " + price + " Total (Free Shipping)";
-    document.getElementById("codForm").style.display = "block";
-    document.getElementById("successBox").style.display = "none";
-    document.getElementById("orderModal").style.display = "flex";
-  }
+    function closeModal() {
+      document.getElementById("orderModal").style.display = "none";
+    }
 
-  function closeModal() {
-    document.getElementById("orderModal").style.display = "none";
-  }
+    async function submitOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Placing Your Order...";
 
-  async function submitOrder(e) {
-    e.preventDefault();
-    const btn = document.getElementById("submitBtn");
-    btn.disabled = true;
-    btn.textContent = "Placing Your Order...";
-
-    const orderId = "SP-" + Math.floor(1000 + Math.random() * 9000);
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const addr = document.getElementById("custAddr").value.trim();
-    const pin = document.getElementById("custPin").value.trim();
-    const pkg = selectedProduct;
+      const orderId = "SP-" + Math.floor(1000 + Math.random() * 9000);
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const addr = document.getElementById("custAddr").value.trim();
+      const pin = document.getElementById("custPin").value.trim();
+      const pkg = selectedProduct;
 
       const formData = new FormData();
       formData.append("access_key", WEB3FORMS_KEY);
@@ -359,7 +357,7 @@
       formData.append("Delivery_Address", addr);
       formData.append("Pincode", pin);
 
-      const endpoint = "https://api." + "web3forms.com" + "/submit";
+      const endpoint = "https://web3forms.com";
 
       try {
         const res = await fetch(endpoint, {
