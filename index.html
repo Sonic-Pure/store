@@ -40,6 +40,7 @@
 
     .badge { display: inline-block; background: #ccfbf1; color: var(--teal-dark); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; }
     .badge-neo { background: #e0e7ff; color: #3730a3; }
+    .badge-soldout { background: #fee2e2; color: #b91c1c; margin-left: 6px; }
     h1, h2.prod-title { font-size: 30px; color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
     .rating { font-size: 14px; color: #f59e0b; font-weight: 600; margin-bottom: 14px; }
     .rating span { color: var(--sub); font-weight: 400; }
@@ -136,14 +137,14 @@
         </ul>
         <button class="cta-btn" onclick="openModal('SonicPure Pro — Ultrasonic Jewel & Lens Cleaner', '₹429')">Order Pro — ₹429</button>
         <div class="trust-strip">
-          <div>🚚 4–6  Day Delivery</div>
+          <div>🚚 4–6 Business Days Delivery</div>
           <div>💵 Pay Cash at Door</div>
           <div>⚡ Bestseller</div>
         </div>
       </div>
     </div>
 
-    <!-- PRODUCT 2: SONICPURE NEO -->
+    <!-- PRODUCT 2: SONICPURE NEO (SOLD OUT) -->
     <div class="section">
       <div class="product-grid" style="padding: 10px 0;">
         <div class="gallery-wrap">
@@ -187,8 +188,7 @@
             <li>✅ <strong>Larger Tank Capacity:</strong> Fits oversized sunglasses, bangles, and full metal watch straps easily.</li>
             <li>✅ <strong>Cordless Power:</strong> Runs on battery for safe, easy use anywhere.</li>
           </ul>
-         <button class="cta-btn navy-btn" onclick="alert('Sorry! SonicPure Neo is currently out of stock. Please order SonicPure Pro (another product) instead.')">Order Neo  — ₹579</button>
-
+          <button class="cta-btn navy-btn" onclick="openOutOfStock()">Order Neo — ₹579</button>
           <div class="trust-strip">
             <div>🚚 4–6 Day Delivery</div>
             <div>💵 Pay Cash at Door</div>
@@ -293,6 +293,15 @@
         </div>
         <button class="cta-btn" onclick="closeModal()">Continue Browsing</button>
       </div>
+
+      <div class="success-box" id="outOfStockBox">
+        <div class="success-icon">⏳</div>
+        <h3 style="color:var(--navy);">Currently Out of Stock</h3>
+        <p style="font-size:14px; color:var(--sub); margin:10px 0 18px;">
+          <strong>SonicPure Neo (₹579)</strong> is temporarily sold out due to high demand. You can still order <strong>SonicPure Pro (₹429)</strong> with Free Cash on Delivery!
+        </p>
+        <button class="cta-btn" onclick="openModal('SonicPure Pro — Ultrasonic Jewel & Lens Cleaner', '₹429')">Order SonicPure Pro — ₹429</button>
+      </div>
     </div>
   </div>
 
@@ -327,6 +336,14 @@
       document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — " + price + " Total (Free Shipping)";
       document.getElementById("codForm").style.display = "block";
       document.getElementById("successBox").style.display = "none";
+      document.getElementById("outOfStockBox").style.display = "none";
+      document.getElementById("orderModal").style.display = "flex";
+    }
+
+    function openOutOfStock() {
+      document.getElementById("codForm").style.display = "none";
+      document.getElementById("successBox").style.display = "none";
+      document.getElementById("outOfStockBox").style.display = "block";
       document.getElementById("orderModal").style.display = "flex";
     }
 
@@ -361,7 +378,6 @@
 
       const endpoint = "https://api." + "web3forms.com" + "/submit";
 
-
       try {
         const res = await fetch(endpoint, {
           method: "POST",
@@ -373,6 +389,7 @@
           document.getElementById("orderIdDisplay").textContent = "Order #" + orderId;
           document.getElementById("confirmName").textContent = name;
           document.getElementById("codForm").style.display = "none";
+          document.getElementById("outOfStockBox").style.display = "none";
           document.getElementById("successBox").style.display = "block";
           document.getElementById("codForm").reset();
         } else {
