@@ -90,7 +90,6 @@
 
   <header>
     <div class="logo">Sonic<span>Pure</span>®</div>
-    <button class="nav-btn" onclick="openModal('SonicPure Pro — Ultrasonic Lens Cleaner', '₹429', 0)">Order COD</button>
   </header>
 
   <div class="container">
@@ -136,7 +135,7 @@
           <li>✅ <strong>100% Scratch-Free:</strong> Gentle on lens coatings and ornaments.</li>
           <li>✅ <strong>Working:</strong> Runs On Battery.</li>
         </ul>
-        <button class="cta-btn" onclick="openModal('SonicPure Pro — Ultrasonic Lens Cleaner', '₹429', 0)">Order Pro COD — ₹429</button>
+        <button class="cta-btn" onclick="openModal('SonicPure Pro — Ultrasonic Lens Cleaner', '₹429', 0)">Order Pro — ₹429</button>
         <div class="trust-strip">
           <div>🚚 4–6 Business Days Delivery</div>
           <div>💵 Pay Cash at Door</div>
@@ -188,7 +187,7 @@
             <li>✅ <strong>Larger Tank Capacity:</strong> Fits oversized sunglasses, bangles, and full metal watch straps easily.</li>
             <li>✅ <strong>Working:</strong> Runs On Battery.</li>
           </ul>
-          <button class="cta-btn navy-btn" onclick="openModal('SonicPure Neo — High-Power Jewelry & Lens Cleaner', '₹579', 1)">Order Neo COD — ₹579</button>
+          <button class="cta-btn navy-btn" onclick="openModal('SonicPure Neo — High-Power Jewelry & Lens Cleaner', '₹579', 1)">Order Neo — ₹579</button>
           <div class="trust-strip">
             <div>🚚 4–6 Day Delivery</div>
             <div>💵 Pay Cash at Door</div>
@@ -267,14 +266,6 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Full Name *</label>
-          <input type="text" id="custName" placeholder="Enter your full name" required />
-        </div>
-        <div class="form-group">
-          <label>10-Digit Mobile Number *</label>
-          <input type="tel" id="custPhone" pattern="[0-9]{10}" maxlength="10" placeholder="e.g. 9876543210" required />
-        </div>
-        <div class="form-group">
           <label>Full Delivery Address *</label>
           <textarea id="custAddr" rows="2" placeholder="House/Flat No, Street, Landmark, City, State" required></textarea>
         </div>
@@ -327,42 +318,34 @@
       dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
     }
 
-    // Checkout Modal Controls
-    function openModal(productName, price, selectIndex) {
-      document.getElementById("modalProductTitle").textContent = productName;
-      document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — " + price + " Total (Free Shipping)";
-      document.getElementById("qtySelect").selectedIndex = selectIndex;
-      document.getElementById("codForm").style.display = "block";
-      document.getElementById("successBox").style.display = "none";
-      document.getElementById("orderModal").style.display = "flex";
-    }
+  let selectedProduct = "SonicPure Pro — Ultrasonic Jewel & Lens Cleaner (₹429)";
 
-    function syncBadge() {
-      const val = document.getElementById("qtySelect").value;
-      document.getElementById("modalProductTitle").textContent = val;
-      if (val.includes("₹579")) {
-        document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹579 Total (Free Shipping)";
-      } else {
-        document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — ₹429 Total (Free Shipping)";
-      }
-    }
+  // Checkout Modal Controls
+  function openModal(productName, price) {
+    selectedProduct = productName + " (" + price + ")";
+    document.getElementById("modalProductTitle").textContent = productName;
+    document.getElementById("modalPriceBadge").textContent = "💵 Cash on Delivery — " + price + " Total (Free Shipping)";
+    document.getElementById("codForm").style.display = "block";
+    document.getElementById("successBox").style.display = "none";
+    document.getElementById("orderModal").style.display = "flex";
+  }
 
-    function closeModal() {
-      document.getElementById("orderModal").style.display = "none";
-    }
+  function closeModal() {
+    document.getElementById("orderModal").style.display = "none";
+  }
 
-    async function submitOrder(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-      btn.textContent = "Placing Your Order...";
+  async function submitOrder(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Placing Your Order...";
 
-      const orderId = "SP-" + Math.floor(1000 + Math.random() * 9000);
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const addr = document.getElementById("custAddr").value.trim();
-      const pin = document.getElementById("custPin").value.trim();
-      const pkg = document.getElementById("qtySelect").value;
+    const orderId = "SP-" + Math.floor(1000 + Math.random() * 9000);
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const addr = document.getElementById("custAddr").value.trim();
+    const pin = document.getElementById("custPin").value.trim();
+    const pkg = selectedProduct;
 
       const formData = new FormData();
       formData.append("access_key", WEB3FORMS_KEY);
